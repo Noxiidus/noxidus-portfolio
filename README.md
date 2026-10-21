@@ -299,6 +299,8 @@ with a regression test to keep it closed.
 
 ### [tracehound](https://github.com/Noxiidus/tracehound) · `Python` · **flagship project**
 
+[![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/Noxiidus/badge.svg)](https://hub.xerj.org/contributors/Noxiidus)
+
 A Linux DFIR triage toolkit — the natural successor to doing these investigations by hand.
 
 Point it at `/var/log`, a mounted image or a folder of collected evidence. It parses what it
