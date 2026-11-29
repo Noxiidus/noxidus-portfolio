@@ -40,6 +40,7 @@ This repository is a detailed portfolio. For the short version, see
 - [Featured Work — Offensive Security](#featured-work--offensive-security)
 - [Featured Work — Digital Forensics](#featured-work--digital-forensics)
 - [Security Tooling](#security-tooling)
+- [Open Source & Creative Projects](#open-source--creative-projects)
 - [Web Development](#web-development)
 - [Certifications](#certifications)
 - [How I Work](#how-i-work)
@@ -372,6 +373,39 @@ service enumeration at a level that using `nmap` alone does not teach.
 Evaluates passwords against common weakness patterns. Building it was a practical demonstration of
 why entropy and length outperform arbitrary complexity rules — and why composition requirements
 often push users toward predictable substitutions.
+
+---
+
+## Open Source & Creative Projects
+
+### [Luma Wallpaper Studio](https://github.com/gazsopatrik/luma-wallpaper) · `Python · JavaScript` · **contributor**
+
+A live wallpaper studio with editable 2D and 3D scenes, multi-monitor spanning, and an MCP server
+that lets AI agents build and apply wallpapers. Originally Linux-only.
+
+| Contribution | Detail |
+|---|---|
+| **macOS support** ([#1](https://github.com/gazsopatrik/luma-wallpaper/pull/1)) | Wallpaper windows at the desktop level — behind Finder's icons, on all Spaces, mouse-transparent, never touching the system wallpaper — plus pause probes (full-screen apps, screen lock, battery), LaunchAgent autostart and a `.app` launcher; Linux code paths unchanged |
+| **Bug hunt** ([#2](https://github.com/gazsopatrik/luma-wallpaper/pull/2)) | Eight bugs, each reproduced before fixing — an fps limiter that dropped alternate frames (30 fps drew 22), particles that vanished after ~30 h of uptime, alpha-blended GLB materials forced opaque, a wireless mouse counted as "on battery", an MCP call that silently reset fps, malformed GLB input crashing instead of validating, and two editor undo/save issues |
+| **Quality** | Regression tests for the fixes (7 of 8 fail on the old code), frame pacing simulated at 60–144 Hz, full suite passing on macOS and Linux |
+
+*Reproduce first, then fix.* Every item in the bug hunt came with the observed symptom and a test
+that fails without the fix — the same evidence-first habit as the forensics work above, applied to
+someone else's codebase.
+
+### [Luma Anime Wallpapers](https://github.com/Noxiidus/luma-anime-wallpapers) · `JavaScript · Node.js`
+
+A collection of 17 animated anime wallpapers built for Luma.
+
+| | |
+|---|---|
+| **Content** | 8 single-display themes plus 9 dual-monitor panoramas that continue seamlessly from an external monitor onto a MacBook screen |
+| **Engine** | Procedural effect engine (rain, snow, petals, fireflies, lightning, neon flicker, searchlights, sparks) rendering seamless 8-second VP9 loops on upscaled illustrations |
+| **Automation** | A LaunchAgent on top of Luma's storage API that rotates wallpapers and switches between panorama and single-display layouts when the laptop lid opens or closes |
+
+macOS gives every display its own Space, so a single window cannot span two screens. Instead of
+fighting that, each panorama is rendered as two halves that line up with the physical display
+layout, and each display runs its own half.
 
 ---
 
